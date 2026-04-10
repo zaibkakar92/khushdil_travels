@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>signup</title>
+    <style>
+
+     body{
+     font-family: Arial, sans-serif;
+     margin:0;
+     padding:0;
+     background:#f4f6f9;
+      }
+
+     /* HEADER MODERN STYLE */
+      header{
+        text-align:center;
+        color:white;
+        padding:40px 20px 60px 20px;
+        position:relative;
+        background-image:url("backgroundimage.png");
+        background-size:cover;
+        background-position:center;
+        background-repeat:no-repeat;
+
+        /* FIX: align header with page */
+
+        margin:auto;
+        box-sizing:border-box;
+        }
+
+        header::before{
+        content:"";
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,0.45);
+        z-index:0;
+        }
+
+        header *{
+        position:relative;
+        z-index:1;
+        }
+
+        /* LOGO LEFT SIDE */
+        .logo{
+        position:absolute;
+        left:20px;
+        top:15px;
+        display:flex;
+        align-items:center;
+        gap:10px;
+        }
+
+        .logo img{
+        height:70px;
+        }
+
+        /* AUTH BUTTONS */
+        .auth-buttons{
+        position:absolute;
+        top:20px;
+        right:20px;
+        }
+
+        .auth-buttons button{
+        padding:8px 18px;
+        border:none;
+        border-radius:6px;
+        font-weight:bold;
+        cursor:pointer;
+        }
+
+        .auth-buttons button:hover{
+        opacity:0.9;
+        }
+
+        /* HEADER TEXT CENTER */
+        .header-text{
+        text-align:center;
+        margin-top:10px;
+        }
+
+        .header-text h1{
+        margin:0;
+        font-size:32px;
+        letter-spacing:1px;
+        }
+
+        .header-text h2{
+        margin:8px 0;
+        font-size:18px;
+        font-weight:normal;
+        }
+
+        .header-text p{
+        font-size:14px;
+        opacity:0.95;
+        }
+
+        /* CONTAINER */
+        .container{
+        max-width:1200px;
+        margin:auto;
+        text-align:center;
+        padding:20px;
+        box-sizing:border-box;
+        }
+
+        button{
+        padding:10px 22px;
+        background:#28a745;
+        color:white;
+        border:none;
+        border-radius:6px;
+        cursor:pointer;
+        font-weight:bold;
+        }
+
+        button:hover{
+        background:#218838;
+        }
+
+
+        /* FOOTER */
+        footer{
+        background:#f8f9fa;
+        margin-top:40px;
+        }
+
+        /* FIX: footer alignment */
+        footer .container{
+        max-width:1200px;
+        margin:auto;
+        box-sizing:border-box;
+        }
+
+        /* bottom footer alignment */
+        footer > div:last-child{
+        max-width:1200px;
+        margin:auto;
+        padding-left:20px;
+        padding-right:20px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap:wrap;
+        box-sizing:border-box;
+        }
+
+        /* developer csss style */
+        .center-item {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        list-style: none;
+        height: 50px;
+        }
+
+        /* GLOBAL FIX */
+        html, body{
+        width:100%;
+        overflow-x:hidden;
+        }
+
+        img{
+        max-width:100%;
+        height:auto;
+        }
+
+        /* RESPONSIVE FIX */
+        @media(max-width:768px){
+
+        .logo{
+        position:static;
+        justify-content:center;
+        margin-bottom:10px;
+        }
+
+        .auth-buttons{
+        position:static;
+        text-align:center;
+        margin-top:10px;
+        }
+
+        footer > div:last-child{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+        }
+
+        .contact-container{
+        flex-direction:column;
+        }
+
+        }
+
+        @media(max-width:900px){
+        .grid-cols-5{
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+        }
+        }
+
+        @media(max-width:500px){
+        .grid-cols-5{
+        grid-template-columns:1fr !important;
+        }
+        }
+
+        .truncate-text{
+        white-space:nowrap;
+        overflow:hidden;
+        font-size:clamp(0.5rem,0.8vw,0.875rem);
+        text-overflow:clip;
+        }
+
+        .grid-cols-5{
+        display:grid;
+        grid-template-columns:repeat(5,minmax(0,1fr));
+        }
+        /* SIGNUP CARD MODERN UI */
+        .signup-card{
+        max-width:500px;
+        margin:40px auto;
+        background:white;
+        padding:30px 25px;
+        border-radius:12px;
+        box-shadow:0 10px 25px rgba(0,0,0,0.08);
+        text-align:left;
+    }
+
+    .signup-card h2{
+        text-align:center;
+        margin-bottom:5px;
+    }
+
+    .subtitle{
+        text-align:center;
+        font-size:13px;
+        color:#666;
+        margin-bottom:25px;
+    }
+
+    /* FORM STYLE */
+    .signup-form{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:15px;
+    }
+
+    .form-group{
+        display:flex;
+        flex-direction:column;
+    }
+
+    .form-group label{
+        font-size:13px;
+        margin-bottom:5px;
+        font-weight:bold;
+    }
+
+    .form-group input,
+    .form-group select{
+        padding:10px;
+        border:1px solid #ccc;
+        border-radius:6px;
+        outline:none;
+        transition:0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus{
+        border-color:#28a745;
+        box-shadow:0 0 5px rgba(40,167,69,0.2);
+    }
+
+    /* FULL WIDTH BUTTON */
+    .signup-btn{
+        grid-column:span 2;
+        padding:12px;
+        background:#28a745;
+        color:white;
+        border:none;
+        border-radius:6px;
+        font-size:15px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    .signup-btn:hover{
+        background:#218838;
+    }
+
+    /* LOGIN TEXT */
+    .login-text{
+        text-align:center;
+        margin-top:15px;
+        font-size:13px;
+    }
+
+    .login-text a{
+        color:#28a745;
+        text-decoration:none;
+        font-weight:bold;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media(max-width:600px){
+        .signup-form{
+            grid-template-columns:1fr;
+        }
+
+        .signup-btn{
+            grid-column:span 1;
+        }
+    }
+    </style>
+
+    
+</head>
+<body>
+ <header>
+        
+ <div class="header-text">
+     <h1><b>Khushdil Khan Travels</b></h1>
+     <h2>Book Your Car or Seat any time from anywhere in Pakistan</h2>
+     <p>Travel across Pakistan: Quetta, Karachi, Lahore, Islamabad, Peshawar, Multan, Gilgit, Muzaffarabad, Killasaifullah, Loralai</p>
+  </div>
+ </header>
+ <div class="container">
+    <div class="signup-card">
+        <h2>Create Your Account</h2>
+        <p class="subtitle">Join Khushdil Khan Travels and book your journey </p>
+
+        <form action="register.php" method="POST" class="signup-form">
+            
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" name="mobile" placeholder="03XXXXXXXXX" required>
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="signup-btn">Register Now</button>
+
+        </form>
+
+        <p class="login-text">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+</div>
+   <!-- this is footer section -->
+     <footer>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px;border-top:1px solid #ddd;">
+
+        <div style="display:flex;align-items:center;gap:5px;">
+        <img src="khushdilkhanlogo.png" style="height:80px;">
+        <span style="font-size:13px;">@khushdil khan travels</span>
+        </div>
+        <li class="center-item" style="font-size: 10px; line-height: 1.5; text-align: center;">
+            Developer Engr.Aurangzaib Kakar
+        </li>
+
+
+
+        <div style="display:flex;gap:5px;">
+        <a href="https://www.instagram.com/zaibkakar92"><img src="instagram.png" alt="instagram icon" height="40" width="40"></a>
+        <a href="https://www.youtube.com/channel/UC9udG5eqR72gPX6R0IY4TWw"><img src="youtube.png" alt="youtube icon" height="35" width="35"></a>
+        <a href="https://www.facebook.com/zaibkakar92"><img src="facebook.png" alt="facebook icon" height="35" width="35"></a>
+        <a href="https://web.whatsapp.com"><img src="whatsapp.png" alt="whatsapp icon" height="35" width="35"></a>
+        <a href="https://www.tiktok.com/en"><img src="tiktok.png" alt="tiktok icon" height="35" width="35"></a>
+        </div>
+
+        </div>
+  </footer>  
+</body>
+</html>
